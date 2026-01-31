@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* The "Dark" Mode (Default) */
+  --bg-void: #050507;      /* Deepest Black/Blue */
+  --bg-surface: #0F1115;   /* Slightly lighter for cards */
+  --text-primary: #EDEDED; /* White text */
+  --text-muted: #888888;   /* Grey text */
+  
+  /* The "Light" Mode (The Reveal) */
+  --light-gold: #D4AF37;   /* For the Kintsugi cracks */
+  --light-blue: #00A3E0;   /* Aegean Blue */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-void);
+  font-family: Arial, Helvetica, sans-serif; /* We will upgrade fonts later */
+  overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* Custom Scrollbar to match the "Void" theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
